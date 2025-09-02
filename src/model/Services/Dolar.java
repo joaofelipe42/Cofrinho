@@ -1,0 +1,35 @@
+package model.Services;
+
+public class Dolar extends Moeda {
+	
+	public Dolar(double valorInicial) {
+		this.valor = valorInicial;
+	}
+	
+	@Override
+	public void informacoes() {
+		System.out.println("Dolar: " + this.valor);
+		
+	}
+
+	@Override
+	public double converter() {
+		return this.valor * 4.8;
+	}
+	
+	@Override
+	public boolean equals(Object objeto) {
+		if (this.getClass() != objeto.getClass()) {
+			return false;
+		}
+		
+		Dolar objetoDolar = (Dolar) objeto;
+		
+		if (this.valor != objetoDolar.valor) {
+			return false;
+		}
+		
+		return true;
+	}
+}
+
